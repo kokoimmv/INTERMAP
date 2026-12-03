@@ -219,15 +219,103 @@ onkeyup="buscar()">
 
 </section>
 
-<section id="qr">
+<script src="https://unpkg.com/html5-qrcode"></script>
 
-<h2>Lector QR</h2>
+<script>
 
-<div id="reader"></div>
+const CSV_URL =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vQjOSkXUDBy9XEcTZI-57dplCJfzSsuNC4JndC5Ygwm7AmzbHjZnFVhDC6QaPgv8fwC45axJENKia5u/pub?output=csv";
 
-<div id="resultado"></div>
+let baseDatos = [];
 
-</section>
+async function cargarDatos() {
+
+    try {
+
+        const respuesta = await fetch(CSV_URL);
+        const texto = await respuesta.text();
+
+        const filas = texto.trim().split("\n");
+
+        for(let i = 1; i < filas.length; i++){
+
+            const columnas = filas[i].split(",");
+
+            if(columnas.length >= 4){
+
+                baseDatos.push({
+                    control: columnas[0].trim().replace(/"/g,""),
+                    grupo: columnas[1].trim().replace(/"/g,""),
+                    aula: columnas[2].trim().replace(/"/g,""),
+                    taller: columnas[3].trim().replace(/"/g,"")
+                });
+
+            }
+        }
+
+        console.log("Datos cargados:", baseDatos);
+
+    } catch(error){
+
+        console.error(error);
+
+        document.getElementById("resultado").innerHTML =
+        "<p>Error al cargar la base de datos.</p>";
+
+    }
+
+}
+
+function buscarAlumno(controlEscaneado){
+
+    controlEscaneado = controlEscaneado.trim();
+
+    const alumno = baseDatos.find(
+        a => a.control === controlEscaneado
+    );
+
+    if(alumno){
+
+        document.getElementById("resultado").innerHTML = `
+        <div class="tarjeta">
+            <h3>✅ Alumno encontrado</h3>
+
+            <p><strong>Número de control:</strong>
+            ${alumno.control}</p>
+
+            <p><strong>Grupo:</strong>
+            ${alumno.grupo}</p>
+
+            <p><strong>Aula:</strong>
+            ${alumno.aula}</p>
+
+            <p><strong>Taller:</strong>
+            ${alumno.taller}</p>
+        </div>
+        `;
+
+    }else{
+
+        document.getElementById("resultado").innerHTML = `
+        <div class="tarjeta">
+            <h3>❌ No encontrado</h3>
+            <p>El número de control no existe en la base de datos.</p>
+            <p><strong>QR leído:</strong> ${controlEscaneado}</p>
+        </div>
+        `;
+    }
+}
+
+function onScanSuccess(decodedText){
+
+    console.log("QR detectado:", decodedText);
+
+    buscarAlumno(decodedText);
+
+}
+
+const html5QrcodeScanner = new Html5QrcodeScanner(
+    "
 
 <footer>
 INTERMAP © 2026
