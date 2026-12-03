@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>INTERMAP</title>
+
+<style>
+
+:root{
+    --beige:#F5E6C8;
+    --guindo:#AE0000;
+    --dorado:#D4AF37;
+    --blanco:#FFFFFF;
+    --texto:#333333;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:var(--beige);
+    color:var(--texto);
+}
+
+header{
+    background:var(--guindo);
+    color:white;
+    text-align:center;
+    padding:30px;
+    border-bottom:6px solid var(--dorado);
+}
+
+header h1{
+    font-size:3rem;
+}
+
+header p{
+    margin-top:10px;
+}
+
+nav{
+    background:var(--dorado);
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    padding:15px;
+}
+
+nav a{
+    text-decoration:none;
+    color:var(--guindo);
+    font-weight:bold;
+    font-size:18px;
+}
+
+nav a:hover{
+    color:white;
+}
+
+section{
+    margin:25px;
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+h2{
+    color:var(--guindo);
+    margin-bottom:15px;
+    border-left:5px solid var(--dorado);
+    padding-left:10px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:2px solid var(--dorado);
+    border-radius:10px;
+    margin-bottom:15px;
+    font-size:16px;
+}
+
+#lista li{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+    list-style:none;
+}
+
+img{
+    width:100%;
+    border-radius:12px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:var(--guindo);
+    color:white;
+    margin-top:30px;
+}
+
+#reader{
+    width:100%;
+    margin:auto;
+}
+
+.tarjeta{
+    background:#fffdf7;
+    border-left:5px solid var(--dorado);
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>INTERMAP</h1>
+    <p>Sistema Inteligente de Ubicación Escolar</p>
+</header>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#buscar">Buscar</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#qr">Escanear QR</a>
+</nav>
+
+<section id="inicio">
+
+<h2>Bienvenido</h2>
+
+<div class="tarjeta">
+Bienvenido a INTERMAP. Utiliza el buscador para localizar aulas y áreas del plantel.
+</div>
+
+</section>
+
+<section id="buscar">
+
+<h2>Buscar ubicación</h2>
+
+<input
+type="text"
+id="buscador"
+placeholder="Buscar salón, laboratorio, biblioteca..."
+onkeyup="buscar()">
+
+<ul id="lista">
+
+<li>Salón A1</li>
+<li>Salón A2</li>
+<li>Salón A3</li>
+<li>Salón B1</li>
+<li>Salón B2</li>
+<li>Laboratorio de Física</li>
+<li>Laboratorio de Informática</li>
+<li>Biblioteca</li>
+<li>Cafetería</li>
+<li>Dirección</li>
+<li>Control Escolar</li>
+<li>Baños</li>
+
+</ul>
+
+</section>
+
+<section id="mapa">
+
+<h2>Mapa del Plantel</h2>
+
+<p>
+Sube una imagen llamada <strong>mapa.jpg</strong>
+al repositorio y aparecerá aquí.
+</p>
+
+<br>
+
+<img src="mapa.jpg" alt="Mapa del plantel">
+
+</section>
+
+<section id="qr">
+
+<h2>Lector QR</h2>
+
+<div id="reader"></div>
+
+<div id="resultado"></div>
+
+</section>
+
+<footer>
+INTERMAP © 2026
+</footer>
+
+<script>
+
+function buscar() {
+
+let input =
+document.getElementById("buscador")
+.value
+.toUpperCase();
+
+let ul =
+document.getElementById("lista");
+
+let li =
+ul.getElementsByTagName("li");
+
+for(let i=0;i<li.length;i++){
+
+let txt=
+li[i].textContent ||
+li[i].innerText;
+
+if(
+txt.toUpperCase().indexOf(input)>-1
+){
+li[i].style.display="";
+}
+else{
+li[i].style.display="none";
+}
+
+}
+
+}
+
+</script>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script>
+
+function onScanSuccess(decodedText){
+
+document.getElementById("resultado")
+.innerHTML=
+"<h3>Resultado:</h3><p>"+decodedText+"</p>";
+
+}
+
+const html5QrcodeScanner =
+new Html5QrcodeScanner(
+"reader",
+{
+fps:10,
+qrbox:250
+}
+);
+
+html5QrcodeScanner.render(
+onScanSuccess
+);
+
+</script>
+
+</body>
+</html>
