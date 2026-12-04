@@ -620,7 +620,9 @@ function onScanSuccess(decodedText){
 
    const control = decodedText.trim();
 
-const alumno = alumnos[control];
+const control = String(decodedText).trim();
+
+const alumno = alumnos[String(control)];
 
     if(alumno){
 
