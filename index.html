@@ -618,7 +618,9 @@ taller:"Taller de Computo 3"
 
 function onScanSuccess(decodedText){
 
-    const alumno = alumnos[decodedText];
+   const control = decodedText.trim();
+
+const alumno = alumnos[control];
 
     if(alumno){
 
