@@ -156,17 +156,20 @@ footer{
 
 .aula{
     position:absolute;
-    width:30px;
-    height:30px;
+    width:26px;
+    height:26px;
     border-radius:50%;
     background:transparent;
-    transition:0.3s;
+    transform:translate(-50%, -50%);
+    transition:all 0.25s ease;
+    z-index:5;
 }
 
 .resaltada{
-    background:#00ff00;
-    box-shadow:0 0 20px #00ff00;
-    border:2px solid white;
+    background:#00ff55;
+    border:3px solid #ffffff;
+    box-shadow:0 0 0 6px rgba(0, 255, 85, 0.35), 0 0 22px #00ff55;
+    transform:translate(-50%, -50%) scale(1.25);
 }
 
 #Aula\ 1  { top:8%; left:80%; }
@@ -230,7 +233,7 @@ footer{
 <section id="buscar">
     <h2>Buscar ubicación</h2>
 
-    <select id="ubicacionSeleccionada">
+    <select id="ubicacionSeleccionada" onchange="buscarUbicacion()">
         <option value="">Seleccione una ubicación</option>
         <option>Aula 1</option>
         <option>Aula 2</option>
@@ -266,9 +269,7 @@ footer{
         <option>Cafetería</option>
     </select>
 
-    <br><br>
-
-    <button onclick="buscarUbicacion()">Buscar ubicación</button>
+    <button type="button" onclick="buscarUbicacion()">Buscar ubicación</button>
 </section>
 
 <section id="mapa">
@@ -320,19 +321,21 @@ footer{
 function buscarUbicacion(){
     const lugar = document.getElementById("ubicacionSeleccionada").value;
 
-    document
-        .querySelectorAll(".aula")
-        .forEach(a => a.classList.remove("resaltada"));
+    document.querySelectorAll(".aula").forEach(a => a.classList.remove("resaltada"));
+
+    if(!lugar) return;
 
     const punto = document.getElementById(lugar);
 
     if(punto){
         punto.classList.add("resaltada");
         document.getElementById("mapa").scrollIntoView({
-            behavior:"smooth"
+            behavior:"smooth",
+            block:"nearest"
         });
     }
 }
+
 </script>
 
 <script src="https://unpkg.com/html5-qrcode"></script>
