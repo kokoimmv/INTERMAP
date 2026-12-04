@@ -392,19 +392,16 @@ const alumnos = {
 
 function onScanSuccess(decodedText){
 
-    alert(decodedText);
-
-}
-
     const alumno = alumnos[decodedText];
 
     if(alumno){
 
         document
-            .querySelectorAll(".aula")
-            .forEach(a => a.classList.remove("resaltada"));
+        .querySelectorAll(".aula")
+        .forEach(a => a.classList.remove("resaltada"));
 
-        const punto = document.getElementById(alumno.aula);
+        const punto =
+        document.getElementById(alumno.aula);
 
         if(punto){
             punto.classList.add("resaltada");
@@ -429,15 +426,6 @@ function onScanSuccess(decodedText){
         `;
     }
 }
-
-
-const scanner = new Html5QrcodeScanner(
-    "reader",
-    {
-        fps: 10,
-        qrbox: 250
-    }
-);
 
 scanner.render(onScanSuccess);
 
