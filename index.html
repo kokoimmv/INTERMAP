@@ -419,10 +419,11 @@ async function cargarAlumnos(){
 
 function onScanSuccess(decodedText){
 
-   const alumno = alumnos.find(
-    a => a.control === decodedText.trim()
-);
+ console.log("QR leído:", decodedText);
 
+const alumno = alumnos.find(
+    a => String(a.control).trim() === String(decodedText).trim()
+);
     if(alumno){
 
         document
