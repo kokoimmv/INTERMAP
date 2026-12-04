@@ -118,6 +118,77 @@ footer{
     padding:15px;
     margin-bottom:10px;
     border-radius:10px;
+    #contenedorMapa{
+    position:relative;
+    display:inline-block;
+    width:100%;
+}
+#ruta{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+
+.linea{
+    position:absolute;
+    background:#00cc00;
+    box-shadow:0 0 10px #00cc00;
+    z-index:4;
+}
+    
+#contenedorMapa img{
+    width:100%;
+    display:block;
+}
+
+.aula{
+    position:absolute;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background:transparent;
+    transition:0.3s;
+}
+
+.resaltada{
+    #Aula\ 1  { top:8%; left:80%; }
+#Aula\ 2  { top:14%; left:80%; }
+#Aula\ 3  { top:20%; left:80%; }
+#Aula\ 4  { top:26%; left:80%; }
+
+#Aula\ 5  { top:24%; left:92%; }
+#Aula\ 6  { top:31%; left:92%; }
+#Aula\ 7  { top:38%; left:92%; }
+#Aula\ 8  { top:45%; left:92%; }
+
+#Aula\ 9  { top:55%; left:92%; }
+#Aula\ 10 { top:62%; left:92%; }
+#Aula\ 11 { top:69%; left:92%; }
+#Aula\ 12 { top:76%; left:92%; }
+
+#Aula\ 13 { top:54%; left:81%; }
+#Aula\ 14 { top:61%; left:81%; }
+#Aula\ 15 { top:68%; left:81%; }
+#Aula\ 16 { top:75%; left:81%; }
+
+#Aula\ 17 { top:31%; left:69%; }
+#Aula\ 18 { top:24%; left:69%; }
+
+#Aula\ 19 { top:63%; left:55%; }
+#Aula\ 20 { top:72%; left:55%; }
+
+#Aula\ 21 { top:30%; left:62%; }
+#Aula\ 22 { top:24%; left:62%; }
+
+#Aula\ 23 { top:7%; left:18%; }
+#Aula\ 24 { top:13%; left:18%; }
+#Aula\ 25 { top:19%; left:18%; }
+
+#Aula\ 26 { top:86%; left:38%; }
+    background:#00ff00;
+    box-shadow:0 0 20px #00ff00;
+    border:2px solid white;
+}
 }
 
 </style>
@@ -210,26 +281,41 @@ onkeyup="buscar()">
 
 <h2>Mapa del Plantel</h2>
 
-<p> verifica la ubicacion de cada aula, taller, u oficina
-</p>
-
-<br>
+<div id="contenedorMapa">
 
 <img src="image.jpg.jpeg" alt="Mapa del plantel">
 
-</section>
+    <div id="ruta"></div>
+  
 
-<section id="qr">
+<div class="aula" id="Aula 1"></div>
+<div class="aula" id="Aula 2"></div>
+<div class="aula" id="Aula 3"></div>
+<div class="aula" id="Aula 4"></div>
+<div class="aula" id="Aula 5"></div>
+<div class="aula" id="Aula 6"></div>
+<div class="aula" id="Aula 7"></div>
+<div class="aula" id="Aula 8"></div>
+<div class="aula" id="Aula 9"></div>
+<div class="aula" id="Aula 10"></div>
+<div class="aula" id="Aula 11"></div>
+<div class="aula" id="Aula 12"></div>
+<div class="aula" id="Aula 13"></div>
+<div class="aula" id="Aula 14"></div>
+<div class="aula" id="Aula 15"></div>
+<div class="aula" id="Aula 16"></div>
+<div class="aula" id="Aula 17"></div>
+<div class="aula" id="Aula 18"></div>
+<div class="aula" id="Aula 19"></div>
+<div class="aula" id="Aula 20"></div>
+<div class="aula" id="Aula 21"></div>
+<div class="aula" id="Aula 22"></div>
+<div class="aula" id="Aula 23"></div>
+<div class="aula" id="Aula 24"></div>
+<div class="aula" id="Aula 25"></div>
+<div class="aula" id="Aula 26"></div>
 
-    <h2>Lector QR</h2>
-
-    <div id="reader"></div>
-
-    <br>
-
-    <div id="resultado">
-        Escanea una credencial...
-    </div>
+</div>
 
 </section>
 
@@ -277,32 +363,6 @@ li[i].style.display="none";
 
 <script>
 
-function onScanSuccess(decodedText){
-
-document.getElementById("resultado")
-.innerHTML=
-"<h3>Resultado:</h3><p>"+decodedText+"</p>";
-
-}
-
-const html5QrcodeScanner =
-new Html5QrcodeScanner(
-"reader",
-{
-fps:10,
-qrbox:250
-}
-);
-
-html5QrcodeScanner.render(
-onScanSuccess
-);
-
-</script>
-<script src="https://unpkg.com/html5-qrcode"></script>
-
-<script>
-
 const alumnos = {
   "24328050730518": {
     grupo: "5AVS",
@@ -326,7 +386,43 @@ function onScanSuccess(decodedText){
     const alumno = alumnos[decodedText];
 
     if(alumno){
+       
+        document
+.querySelectorAll(".aula")
+.forEach(a => a.classList.remove("resaltada"));
 
+const punto =
+document.getElementById(alumno.aula);
+
+if(punto){
+    punto.classList.add("resaltada");
+}
+        const ruta = document.getElementById("ruta");
+
+ruta.innerHTML = "";
+
+if(alumno.aula === "Aula 6"){
+
+ruta.innerHTML = `
+<div class="linea"
+style="
+left:50%;
+top:77%;
+width:4px;
+height:18%;
+"></div>
+
+<div class="linea"
+style="
+left:50%;
+top:59%;
+width:43%;
+height:4px;
+"></div>
+`;
+
+}
+        
         document.getElementById("resultado").innerHTML = `
         <div class="tarjeta">
             <h3>✅ Ubicación encontrada</h3>
@@ -336,17 +432,15 @@ function onScanSuccess(decodedText){
         </div>
         `;
 
-    }else{
+    } else {
 
         document.getElementById("resultado").innerHTML = `
         <div class="tarjeta">
             <h3>❌ No encontrado</h3>
-            <p>QR leído: ${decodedText}</p>
+            <p>${decodedText}</p>
         </div>
         `;
-
     }
-
 }
 
 const scanner = new Html5QrcodeScanner(
@@ -354,13 +448,11 @@ const scanner = new Html5QrcodeScanner(
     {
         fps: 10,
         qrbox: 250
-    },
-    false
+    }
 );
 
 scanner.render(onScanSuccess);
 
 </script>
-
 </body>
 </html>
