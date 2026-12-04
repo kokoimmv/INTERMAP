@@ -7,7 +7,6 @@
 <title>INTERMAP</title>
 
 <style>
-
 :root{
     --beige:#F5E6C8;
     --guindo:#AE0000;
@@ -87,7 +86,8 @@ input{
     margin-bottom:15px;
     font-size:16px;
 }
-    select{
+
+select{
     width:100%;
     padding:12px;
     border:2px solid var(--dorado);
@@ -118,6 +118,7 @@ footer{
 
 #reader{
     width:100%;
+    max-width:500px;
     margin:auto;
 }
 
@@ -127,11 +128,14 @@ footer{
     padding:15px;
     margin-bottom:10px;
     border-radius:10px;
-    #contenedorMapa{
+}
+
+#contenedorMapa{
     position:relative;
     display:inline-block;
     width:100%;
 }
+
 #ruta{
     position:absolute;
     inset:0;
@@ -144,7 +148,7 @@ footer{
     box-shadow:0 0 10px #00cc00;
     z-index:4;
 }
-    
+
 #contenedorMapa img{
     width:100%;
     display:block;
@@ -160,7 +164,12 @@ footer{
 }
 
 .resaltada{
-    #Aula\ 1  { top:8%; left:80%; }
+    background:#00ff00;
+    box-shadow:0 0 20px #00ff00;
+    border:2px solid white;
+}
+
+#Aula\ 1  { top:8%; left:80%; }
 #Aula\ 2  { top:14%; left:80%; }
 #Aula\ 3  { top:20%; left:80%; }
 #Aula\ 4  { top:26%; left:80%; }
@@ -194,12 +203,6 @@ footer{
 #Aula\ 25 { top:19%; left:18%; }
 
 #Aula\ 26 { top:86%; left:38%; }
-    background:#00ff00;
-    box-shadow:0 0 20px #00ff00;
-    border:2px solid white;
-}
-}
-
 </style>
 </head>
 
@@ -218,107 +221,90 @@ footer{
 </nav>
 
 <section id="inicio">
-
-<h2>Bienvenido</h2>
-
-<div class="tarjeta">
-Bienvenido a INTERMAP. Utiliza el buscador para localizar aulas y áreas del plantel.
-</div>
-
+    <h2>Bienvenido</h2>
+    <div class="tarjeta">
+        Bienvenido a INTERMAP. Utiliza el buscador para localizar aulas y áreas del plantel.
+    </div>
 </section>
 
 <section id="buscar">
+    <h2>Buscar ubicación</h2>
 
-<h2>Buscar ubicación</h2>
+    <select id="ubicacionSeleccionada">
+        <option value="">Seleccione una ubicación</option>
+        <option>Aula 1</option>
+        <option>Aula 2</option>
+        <option>Aula 3</option>
+        <option>Aula 4</option>
+        <option>Aula 5</option>
+        <option>Aula 6</option>
+        <option>Aula 7</option>
+        <option>Aula 8</option>
+        <option>Aula 9</option>
+        <option>Aula 10</option>
+        <option>Aula 11</option>
+        <option>Aula 12</option>
+        <option>Aula 13</option>
+        <option>Aula 14</option>
+        <option>Aula 15</option>
+        <option>Aula 16</option>
+        <option>Aula 17</option>
+        <option>Aula 18</option>
+        <option>Aula 19</option>
+        <option>Aula 20</option>
+        <option>Aula 21</option>
+        <option>Aula 22</option>
+        <option>Aula 23</option>
+        <option>Aula 24</option>
+        <option>Aula 25</option>
+        <option>Aula 26</option>
+        <option>Dirección</option>
+        <option>Subdirección</option>
+        <option>Biblioteca</option>
+        <option>Orientación</option>
+        <option>Prefectura</option>
+        <option>Cafetería</option>
+    </select>
 
-<select id="ubicacionSeleccionada">
+    <br><br>
 
-<option value="">Seleccione una ubicación</option>
-
-<option>Aula 1</option>
-<option>Aula 2</option>
-<option>Aula 3</option>
-<option>Aula 4</option>
-<option>Aula 5</option>
-<option>Aula 6</option>
-<option>Aula 7</option>
-<option>Aula 8</option>
-<option>Aula 9</option>
-<option>Aula 10</option>
-<option>Aula 11</option>
-<option>Aula 12</option>
-<option>Aula 13</option>
-<option>Aula 14</option>
-<option>Aula 15</option>
-<option>Aula 16</option>
-<option>Aula 17</option>
-<option>Aula 18</option>
-<option>Aula 19</option>
-<option>Aula 20</option>
-<option>Aula 21</option>
-<option>Aula 22</option>
-<option>Aula 23</option>
-<option>Aula 24</option>
-<option>Aula 25</option>
-<option>Aula 26</option>
-
-<option>Dirección</option>
-<option>Subdirección</option>
-<option>Biblioteca</option>
-<option>Orientación</option>
-<option>Prefectura</option>
-<option>Cafetería</option>
-
-</select>
-
-<br><br>
-
-<button onclick="buscarUbicacion()">
-Buscar ubicación
-</button>
-
+    <button onclick="buscarUbicacion()">Buscar ubicación</button>
 </section>
 
 <section id="mapa">
+    <h2>Mapa del Plantel</h2>
 
-<h2>Mapa del Plantel</h2>
+    <div id="contenedorMapa">
+        <img src="image.jpg.jpeg" alt="Mapa del plantel">
+        <div id="ruta"></div>
 
-<div id="contenedorMapa">
-
-<img src="image.jpg.jpeg" alt="Mapa del plantel">
-
-    <div id="ruta"></div>
-  
-
-<div class="aula" id="Aula 1"></div>
-<div class="aula" id="Aula 2"></div>
-<div class="aula" id="Aula 3"></div>
-<div class="aula" id="Aula 4"></div>
-<div class="aula" id="Aula 5"></div>
-<div class="aula" id="Aula 6"></div>
-<div class="aula" id="Aula 7"></div>
-<div class="aula" id="Aula 8"></div>
-<div class="aula" id="Aula 9"></div>
-<div class="aula" id="Aula 10"></div>
-<div class="aula" id="Aula 11"></div>
-<div class="aula" id="Aula 12"></div>
-<div class="aula" id="Aula 13"></div>
-<div class="aula" id="Aula 14"></div>
-<div class="aula" id="Aula 15"></div>
-<div class="aula" id="Aula 16"></div>
-<div class="aula" id="Aula 17"></div>
-<div class="aula" id="Aula 18"></div>
-<div class="aula" id="Aula 19"></div>
-<div class="aula" id="Aula 20"></div>
-<div class="aula" id="Aula 21"></div>
-<div class="aula" id="Aula 22"></div>
-<div class="aula" id="Aula 23"></div>
-<div class="aula" id="Aula 24"></div>
-<div class="aula" id="Aula 25"></div>
-<div class="aula" id="Aula 26"></div>
-
-</div>
-
+        <div class="aula" id="Aula 1"></div>
+        <div class="aula" id="Aula 2"></div>
+        <div class="aula" id="Aula 3"></div>
+        <div class="aula" id="Aula 4"></div>
+        <div class="aula" id="Aula 5"></div>
+        <div class="aula" id="Aula 6"></div>
+        <div class="aula" id="Aula 7"></div>
+        <div class="aula" id="Aula 8"></div>
+        <div class="aula" id="Aula 9"></div>
+        <div class="aula" id="Aula 10"></div>
+        <div class="aula" id="Aula 11"></div>
+        <div class="aula" id="Aula 12"></div>
+        <div class="aula" id="Aula 13"></div>
+        <div class="aula" id="Aula 14"></div>
+        <div class="aula" id="Aula 15"></div>
+        <div class="aula" id="Aula 16"></div>
+        <div class="aula" id="Aula 17"></div>
+        <div class="aula" id="Aula 18"></div>
+        <div class="aula" id="Aula 19"></div>
+        <div class="aula" id="Aula 20"></div>
+        <div class="aula" id="Aula 21"></div>
+        <div class="aula" id="Aula 22"></div>
+        <div class="aula" id="Aula 23"></div>
+        <div class="aula" id="Aula 24"></div>
+        <div class="aula" id="Aula 25"></div>
+        <div class="aula" id="Aula 26"></div>
+    </div>
 </section>
 
 <section id="qr">
@@ -327,325 +313,79 @@ Buscar ubicación
 </section>
 
 <footer>
-INTERMAP © 2026
+    INTERMAP © 2026
 </footer>
 
 <script>
-
-function buscar() 
-    function buscarUbicacion(){
-
-    const lugar =
-    document.getElementById("ubicacionSeleccionada").value;
+function buscarUbicacion(){
+    const lugar = document.getElementById("ubicacionSeleccionada").value;
 
     document
-    .querySelectorAll(".aula")
-    .forEach(a => a.classList.remove("resaltada"));
+        .querySelectorAll(".aula")
+        .forEach(a => a.classList.remove("resaltada"));
 
-    const punto =
-    document.getElementById(lugar);
+    const punto = document.getElementById(lugar);
 
     if(punto){
-
         punto.classList.add("resaltada");
-
-        document.getElementById("mapa")
-        .scrollIntoView({
+        document.getElementById("mapa").scrollIntoView({
             behavior:"smooth"
         });
-
     }
-
 }
-
-let input =
-document.getElementById("buscador")
-.value
-.toUpperCase();
-
-let ul =
-document.getElementById("lista");
-
-let li =
-ul.getElementsByTagName("li");
-
-for(let i=0;i<li.length;i++){
-
-let txt=
-li[i].textContent ||
-li[i].innerText;
-
-if(
-txt.toUpperCase().indexOf(input)>-1
-){
-li[i].style.display="";
-}
-else{
-li[i].style.display="none";
-}
-
-}
-
-}
-
 </script>
 
 <script src="https://unpkg.com/html5-qrcode"></script>
 
 <script>
-
 const alumnos = {
-
-"24328050730518":{
-grupo:"5AVS",
-aula:"Aula 6",
-taller:"Taller de Soporte y Mantenimiento"
-},
-
-"24328050730533":{
-grupo:"5AVS",
-aula:"Aula 6",
-taller:"Taller de Soporte y Mantenimiento"
-},
-
-"24328050730510":{
-grupo:"5AVS",
-aula:"Aula 6",
-taller:"Taller de Soporte y Mantenimiento"
-},
-
-"24328050730602":{
-grupo:"5AVP",
-aula:"Aula 7",
-taller:"Taller de Computo 3"
-},
-
-"24328050730622":{
-grupo:"5AVP",
-aula:"Aula 7",
-taller:"Taller de Computo 3"
-},
-
-"24328050730607":{
-grupo:"5AVP",
-aula:"Aula 7",
-taller:"Taller de Computo 3"
-},
-
-"24328050730454":{
-grupo:"5AVM",
-aula:"Aula 2",
-taller:"Taller de Mantenimiento Automotriz"
-},
-
-"24328050730425":{
-grupo:"5AVM",
-aula:"Aula 2",
-taller:"Taller de Mantenimiento Automotriz"
-},
-
-"24328050730419":{
-grupo:"5AVM",
-aula:"Aula 2",
-taller:"Taller de Mantenimiento Automotriz"
-},
-
-"24328050730151":{
-grupo:"5AVC",
-aula:"Aula 5",
-taller:""
-},
-
-"24328050730171":{
-grupo:"5AVC",
-aula:"Aula 5",
-taller:""
-},
-
-"24328050730804":{
-grupo:"5AVC",
-aula:"Aula 5",
-taller:""
-},
-
-"24328050730277":{
-grupo:"5AVL",
-aula:"Aula 4",
-taller:""
-},
-
-"24328050730249":{
-grupo:"5AVL",
-aula:"Aula 4",
-taller:""
-},
-
-"24328050070205":{
-grupo:"5AVL",
-aula:"Aula 4",
-taller:""
-},
-
-"24328050730337":{
-grupo:"5BVL",
-aula:"Aula 3",
-taller:""
-},
-
-"24328050730348":{
-grupo:"5BVL",
-aula:"Aula 3",
-taller:""
-},
-
-"24328050730361":{
-grupo:"5BVL",
-aula:"Aula 3",
-taller:""
-},
-
-"25328050730486":{
-grupo:"3AVM",
-aula:"Aula 20",
-taller:"Taller de Mantenimiento Automotriz"
-},
-
-"25328050730477":{
-grupo:"3AVM",
-aula:"Aula 20",
-taller:"Taller de Mantenimiento Automotriz"
-},
-
-"25328050730476":{
-grupo:"3AVM",
-aula:"Aula 20",
-taller:"Taller de Mantenimiento Automotriz"
-},
-
-"25328050730175":{
-grupo:"3AVC",
-aula:"Aula 19",
-taller:""
-},
-
-"25328050730176":{
-grupo:"3AVC",
-aula:"Aula 19",
-taller:""
-},
-
-"25328050730190":{
-grupo:"3AVC",
-aula:"Aula 19",
-taller:""
-},
-
-"25328050730290":{
-grupo:"3AVL",
-aula:"Aula 25",
-taller:""
-},
-
-"25328050730264":{
-grupo:"3AVL",
-aula:"Aula 25",
-taller:""
-},
-
-"25328050730855":{
-grupo:"3AVL",
-aula:"Aula 25",
-taller:""
-},
-
-"25328050730364":{
-grupo:"3BVL",
-aula:"Aula 26",
-taller:""
-},
-
-"25328050730365":{
-grupo:"3BVL",
-aula:"Aula 26",
-taller:""
-},
-
-"25328050730399":{
-grupo:"3BVL",
-aula:"Aula 26",
-taller:""
-},
-
-"25328050730056":{
-grupo:"3AVA",
-aula:"Aula 24",
-taller:""
-},
-
-"25328050730073":{
-grupo:"3AVA",
-aula:"Aula 24",
-taller:""
-},
-
-"25328050730077":{
-grupo:"3AVA",
-aula:"Aula 24",
-taller:""
-},
-
-"26328050730310":{
-grupo:"1AVS",
-aula:"Aula 14",
-taller:""
-},
-
-"26328050730321":{
-grupo:"1AVS",
-aula:"Aula 14",
-taller:""
-},
-
-"26328050730332":{
-grupo:"1AVS",
-aula:"Aula 14",
-taller:""
-},
-
-"26328050730621":{
-grupo:"1AVM",
-aula:"Aula 13",
-taller:""
-},
-
-"26328050730606":{
-grupo:"1AVM",
-aula:"Aula 13",
-taller:""
-},
-
-"26328050730642":{
-grupo:"1AVM",
-aula:"Aula 13",
-taller:""
-},
-
-"24328050730695":{
-grupo:"5BVP",
-aula:"Aula 8",
-taller:"Taller de Computo 3"
-}
-
+"24328050730518":{ grupo:"5AVS", aula:"Aula 6", taller:"Taller de Soporte y Mantenimiento" },
+"24328050730533":{ grupo:"5AVS", aula:"Aula 6", taller:"Taller de Soporte y Mantenimiento" },
+"24328050730510":{ grupo:"5AVS", aula:"Aula 6", taller:"Taller de Soporte y Mantenimiento" },
+"24328050730602":{ grupo:"5AVP", aula:"Aula 7", taller:"Taller de Computo 3" },
+"24328050730622":{ grupo:"5AVP", aula:"Aula 7", taller:"Taller de Computo 3" },
+"24328050730607":{ grupo:"5AVP", aula:"Aula 7", taller:"Taller de Computo 3" },
+"24328050730454":{ grupo:"5AVM", aula:"Aula 2", taller:"Taller de Mantenimiento Automotriz" },
+"24328050730425":{ grupo:"5AVM", aula:"Aula 2", taller:"Taller de Mantenimiento Automotriz" },
+"24328050730419":{ grupo:"5AVM", aula:"Aula 2", taller:"Taller de Mantenimiento Automotriz" },
+"24328050730151":{ grupo:"5AVC", aula:"Aula 5", taller:"" },
+"24328050730171":{ grupo:"5AVC", aula:"Aula 5", taller:"" },
+"24328050730804":{ grupo:"5AVC", aula:"Aula 5", taller:"" },
+"24328050730277":{ grupo:"5AVL", aula:"Aula 4", taller:"" },
+"24328050730249":{ grupo:"5AVL", aula:"Aula 4", taller:"" },
+"24328050070205":{ grupo:"5AVL", aula:"Aula 4", taller:"" },
+"24328050730337":{ grupo:"5BVL", aula:"Aula 3", taller:"" },
+"24328050730348":{ grupo:"5BVL", aula:"Aula 3", taller:"" },
+"24328050730361":{ grupo:"5BVL", aula:"Aula 3", taller:"" },
+"25328050730486":{ grupo:"3AVM", aula:"Aula 20", taller:"Taller de Mantenimiento Automotriz" },
+"25328050730477":{ grupo:"3AVM", aula:"Aula 20", taller:"Taller de Mantenimiento Automotriz" },
+"25328050730476":{ grupo:"3AVM", aula:"Aula 20", taller:"Taller de Mantenimiento Automotriz" },
+"25328050730175":{ grupo:"3AVC", aula:"Aula 19", taller:"" },
+"25328050730176":{ grupo:"3AVC", aula:"Aula 19", taller:"" },
+"25328050730190":{ grupo:"3AVC", aula:"Aula 19", taller:"" },
+"25328050730290":{ grupo:"3AVL", aula:"Aula 25", taller:"" },
+"25328050730264":{ grupo:"3AVL", aula:"Aula 25", taller:"" },
+"25328050730855":{ grupo:"3AVL", aula:"Aula 25", taller:"" },
+"25328050730364":{ grupo:"3BVL", aula:"Aula 26", taller:"" },
+"25328050730365":{ grupo:"3BVL", aula:"Aula 26", taller:"" },
+"25328050730399":{ grupo:"3BVL", aula:"Aula 26", taller:"" },
+"25328050730056":{ grupo:"3AVA", aula:"Aula 24", taller:"" },
+"25328050730073":{ grupo:"3AVA", aula:"Aula 24", taller:"" },
+"25328050730077":{ grupo:"3AVA", aula:"Aula 24", taller:"" },
+"26328050730310":{ grupo:"1AVS", aula:"Aula 14", taller:"" },
+"26328050730321":{ grupo:"1AVS", aula:"Aula 14", taller:"" },
+"26328050730332":{ grupo:"1AVS", aula:"Aula 14", taller:"" },
+"26328050730621":{ grupo:"1AVM", aula:"Aula 13", taller:"" },
+"26328050730606":{ grupo:"1AVM", aula:"Aula 13", taller:"" },
+"26328050730642":{ grupo:"1AVM", aula:"Aula 13", taller:"" },
+"24328050730695":{ grupo:"5BVP", aula:"Aula 8", taller:"Taller de Computo 3" }
 };
 
 function onScanSuccess(decodedText){
-
-const control = String(decodedText).trim();
-
-const alumno = alumnos[String(control)];
+    const control = String(decodedText).trim();
+    const alumno = alumnos[control];
 
     if(alumno){
-
         document
             .querySelectorAll(".aula")
             .forEach(a => a.classList.remove("resaltada"));
@@ -664,9 +404,7 @@ const alumno = alumnos[String(control)];
             <p><strong>Taller:</strong> ${alumno.taller}</p>
         </div>
         `;
-
     } else {
-
         document.getElementById("resultado").innerHTML = `
         <div class="tarjeta">
             <h3>❌ No encontrado</h3>
