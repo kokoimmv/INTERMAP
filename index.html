@@ -372,27 +372,55 @@ li[i].style.display="none";
 
 <script>
 
-const alumnos = {
-  "24328050730518": {
-    grupo: "5AVS",
-    aula: "Aula 6",
-    taller: "Taller de Soporte y Mantenimiento"
-  },
-  "24328050730533": {
-    grupo: "5AVS",
-    aula: "Aula 6",
-    taller: "Taller de Soporte y Mantenimiento"
-  },
-  "24328050730510": {
-    grupo: "5AVS",
-    aula: "Aula 6",
-    taller: "Taller de Soporte y Mantenimiento"
-  }
-};
+const CSV_URL =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vQjOSkXUDBy9XEcTZI-57dplCJfzSsuNC4JndC5Ygwm7AmzbHjZnFVhDC6QaPgv8fwC45axJENKia5u/pub?gid=0&single=true&output=csv";
+
+let alumnos = [];
+
+async function cargarAlumnos(){
+
+    try{
+
+        const respuesta = await fetch(CSV_URL);
+        const texto = await respuesta.text();
+
+        const filas = texto.trim().split("\n");
+
+        alumnos = [];
+
+        for(let i = 1; i < filas.length; i++){
+
+            const c = filas[i]
+            .split(",")
+            .map(valor => valor.replace(/"/g,"").trim());
+
+            if(c.length >= 4){
+
+                alumnos.push({
+                    control: c[0],
+                    grupo: c[1],
+                    aula: c[2],
+                    taller: c[3]
+                });
+
+            }
+        }
+
+        console.log("Alumnos cargados:", alumnos.length);
+
+    }catch(error){
+
+        console.error("Error cargando Google Sheet", error);
+
+    }
+
+}
 
 function onScanSuccess(decodedText){
 
-    const alumno = alumnos[decodedText];
+   const alumno = alumnos.find(
+    a => a.control === decodedText.trim()
+);
 
     if(alumno){
 
@@ -427,15 +455,23 @@ function onScanSuccess(decodedText){
     }
 }
 
-const scanner = new Html5QrcodeScanner(
-    "reader",
-    {
-        fps: 10,
-        qrbox: 250
-    }
-);
+async function iniciarSistema(){
 
-scanner.render(onScanSuccess);
+    await cargarAlumnos();
+
+    const scanner = new Html5QrcodeScanner(
+        "reader",
+        {
+            fps: 10,
+            qrbox: 250
+        }
+    );
+
+    scanner.render(onScanSuccess);
+
+}
+
+iniciarSistema();
 
 </script>
 </body>
