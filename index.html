@@ -385,62 +385,61 @@ function onScanSuccess(decodedText){
 
     const alumno = alumnos[decodedText];
 
-    if(alumno){
-       
-        document
-.querySelectorAll(".aula")
-.forEach(a => a.classList.remove("resaltada"));
+if(alumno){
 
-const punto =
-document.getElementById(alumno.aula);
+    document
+    .querySelectorAll(".aula")
+    .forEach(a => a.classList.remove("resaltada"));
 
-if(punto){
-    punto.classList.add("resaltada");
-}
-        const ruta = document.getElementById("ruta");
+    const punto =
+    document.getElementById(alumno.aula);
 
-ruta.innerHTML = "";
+    if(punto){
+        punto.classList.add("resaltada");
+    }
 
-if(alumno.aula === "Aula 6"){
+    const ruta = document.getElementById("ruta");
 
-ruta.innerHTML = `
-<div class="linea"
-style="
-left:50%;
-top:77%;
-width:4px;
-height:18%;
-"></div>
+    ruta.innerHTML = "";
 
-<div class="linea"
-style="
-left:50%;
-top:59%;
-width:43%;
-height:4px;
-"></div>
-`;
+    if(alumno.aula === "Aula 6"){
 
-}
-        
-        document.getElementById("resultado").innerHTML = `
-        <div class="tarjeta">
-            <h3>✅ Ubicación encontrada</h3>
-            <p><strong>Grupo:</strong> ${alumno.grupo}</p>
-            <p><strong>Aula:</strong> ${alumno.aula}</p>
-            <p><strong>Taller:</strong> ${alumno.taller}</p>
-        </div>
-        `;
+        ruta.innerHTML = `
+        <div class="linea"
+        style="
+        left:50%;
+        top:77%;
+        width:4px;
+        height:18%;
+        "></div>
 
-    } else {
-
-        document.getElementById("resultado").innerHTML = `
-        <div class="tarjeta">
-            <h3>❌ No encontrado</h3>
-            <p>${decodedText}</p>
-        </div>
+        <div class="linea"
+        style="
+        left:50%;
+        top:59%;
+        width:43%;
+        height:4px;
+        "></div>
         `;
     }
+
+    document.getElementById("resultado").innerHTML = `
+    <div class="tarjeta">
+        <h3>✅ Ubicación encontrada</h3>
+        <p><strong>Grupo:</strong> ${alumno.grupo}</p>
+        <p><strong>Aula:</strong> ${alumno.aula}</p>
+        <p><strong>Taller:</strong> ${alumno.taller}</p>
+    </div>
+    `;
+
+}else{
+
+    document.getElementById("resultado").innerHTML = `
+    <div class="tarjeta">
+        <h3>❌ No encontrado</h3>
+        <p>${decodedText}</p>
+    </div>
+    `;
 }
 
 const scanner = new Html5QrcodeScanner(
