@@ -87,6 +87,15 @@ input{
     margin-bottom:15px;
     font-size:16px;
 }
+    select{
+    width:100%;
+    padding:12px;
+    border:2px solid var(--dorado);
+    border-radius:10px;
+    margin-bottom:15px;
+    font-size:16px;
+    background:white;
+}
 
 #lista li{
     padding:10px;
@@ -228,52 +237,62 @@ id="buscador"
 placeholder="Buscar aula, taller, biblioteca..."
 onkeyup="buscar()">
 
-<ul id="lista">
+<select id="ubicacionSeleccionada">
 
-<li>Aula 1</li>
-<li>Aula 2</li>
-<li>Aula 3</li>
-<li>Aula 4</li>
-<li>Aula 5</li>
-    <li>Aula 6</li>
-    <li>Aula 7</li>
-    <li>Aula 8</li>
-    <li>Aula 9</li>
-    <li>Aula 10</li>
-    <li>Aula 11</li>
-    <li>Aula 12</li>
-    <li>Aula 13</li>
-    <li>Aula 14</li>
-    <li>Aula 15</li>
-    <li>Aula 16</li>
-    <li>Aula 17</li>
-    <li>Aula 18</li>
-    <li>Aula 19</li>
-    <li>Aula 20</li>
-    <li>Aula 21</li>
-    <li>Aula 22</li>
-    <li>Aula 23</li>
-    <li>Aula 24</li>
-    <li>Aula 25</li>
-<li>Analisis clinicos</li>
-<li>Laboratorio de Fisica</li>
-<li>Biblioteca</li>
-<li>Cafetería</li>
-<li>Dirección</li>
-    <li>Subdirección</li>
-<li>Orientacion</li>
-    <li>Taller de Soporte y Mantenimiento</li>
-    <li>Taller de Contabilidad y Recursos Humanos</li>
-    <li>Taller de Mantenimiento Automotriz</li>
-    <li>Taller de Computo 1</li>
-    <li>Taller de Computo 2</li>
-    <li>Taller de Computo 3</li>
-    <li>Prefectura</li>
-    <li>Docentes</li>
-    <li>Laboratorio de Quimica</li>
-<li>Biologia</li>
+<option value="">Seleccione una ubicación</option>
 
-</ul>
+<option>Aula 1</option>
+<option>Aula 2</option>
+<option>Aula 3</option>
+<option>Aula 4</option>
+<option>Aula 5</option>
+<option>Aula 6</option>
+<option>Aula 7</option>
+<option>Aula 8</option>
+<option>Aula 9</option>
+<option>Aula 10</option>
+<option>Aula 11</option>
+<option>Aula 12</option>
+<option>Aula 13</option>
+<option>Aula 14</option>
+<option>Aula 15</option>
+<option>Aula 16</option>
+<option>Aula 17</option>
+<option>Aula 18</option>
+<option>Aula 19</option>
+<option>Aula 20</option>
+<option>Aula 21</option>
+<option>Aula 22</option>
+<option>Aula 23</option>
+<option>Aula 24</option>
+<option>Aula 25</option>
+<option>Aula 26</option>
+
+<option>Biblioteca</option>
+<option>Dirección</option>
+<option>Subdirección</option>
+<option>Orientación</option>
+<option>Prefectura</option>
+<option>Cafetería</option>
+
+<option>Laboratorio de Física</option>
+<option>Laboratorio de Química</option>
+
+<option>Taller de Soporte y Mantenimiento</option>
+<option>Taller de Contabilidad y Recursos Humanos</option>
+<option>Taller de Mantenimiento Automotriz</option>
+
+<option>Taller de Computo 1</option>
+<option>Taller de Computo 2</option>
+<option>Taller de Computo 3</option>
+
+</select>
+
+<br><br>
+
+<button onclick="buscarUbicacion()">
+Buscar ubicación
+</button>
 
 </section>
 
@@ -335,6 +354,30 @@ INTERMAP © 2026
 <script>
 
 function buscar() {
+    function buscarUbicacion(){
+
+    const lugar =
+    document.getElementById("ubicacionSeleccionada").value;
+
+    document
+    .querySelectorAll(".aula")
+    .forEach(a => a.classList.remove("resaltada"));
+
+    const punto =
+    document.getElementById(lugar);
+
+    if(punto){
+
+        punto.classList.add("resaltada");
+
+        document.getElementById("mapa")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+    }
+
+}
 
 let input =
 document.getElementById("buscador")
