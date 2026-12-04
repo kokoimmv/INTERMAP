@@ -372,58 +372,255 @@ li[i].style.display="none";
 
 <script>
 
-const CSV_URL =
-"https://docs.google.com/spreadsheets/d/e/2PACX-1vQjOSkXUDBy9XEcTZI-57dplCJfzSsuNC4JndC5Ygwm7AmzbHjZnFVhDC6QaPgv8fwC45axJENKia5u/pub?gid=0&single=true&output=csv";
+const alumnos = {
 
-let alumnos = [];
+"24328050730518":{
+grupo:"5AVS",
+aula:"Aula 6",
+taller:"Taller de Soporte y Mantenimiento"
+},
 
-async function cargarAlumnos(){
+"24328050730533":{
+grupo:"5AVS",
+aula:"Aula 6",
+taller:"Taller de Soporte y Mantenimiento"
+},
 
-    try{
+"24328050730510":{
+grupo:"5AVS",
+aula:"Aula 6",
+taller:"Taller de Soporte y Mantenimiento"
+},
 
-        const respuesta = await fetch(CSV_URL);
-        const texto = await respuesta.text();
+"24328050730602":{
+grupo:"5AVP",
+aula:"Aula 7",
+taller:"Taller de Computo 3"
+},
 
-        const filas = texto.trim().split("\n");
+"24328050730622":{
+grupo:"5AVP",
+aula:"Aula 7",
+taller:"Taller de Computo 3"
+},
 
-        alumnos = [];
+"24328050730607":{
+grupo:"5AVP",
+aula:"Aula 7",
+taller:"Taller de Computo 3"
+},
 
-        for(let i = 1; i < filas.length; i++){
+"24328050730454":{
+grupo:"5AVM",
+aula:"Aula 2",
+taller:"Taller de Mantenimiento Automotriz"
+},
 
-            const c = filas[i]
-            .split(",")
-            .map(valor => valor.replace(/"/g,"").trim());
+"24328050730425":{
+grupo:"5AVM",
+aula:"Aula 2",
+taller:"Taller de Mantenimiento Automotriz"
+},
 
-            if(c.length >= 4){
+"24328050730419":{
+grupo:"5AVM",
+aula:"Aula 2",
+taller:"Taller de Mantenimiento Automotriz"
+},
 
-                alumnos.push({
-                    control: c[0],
-                    grupo: c[1],
-                    aula: c[2],
-                    taller: c[3]
-                });
+"24328050730151":{
+grupo:"5AVC",
+aula:"Aula 5",
+taller:""
+},
 
-            }
-        }
+"24328050730171":{
+grupo:"5AVC",
+aula:"Aula 5",
+taller:""
+},
 
-        console.log("Alumnos cargados:", alumnos.length);
-        console.log(alumnos);
+"24328050730804":{
+grupo:"5AVC",
+aula:"Aula 5",
+taller:""
+},
 
-    }catch(error){
+"24328050730277":{
+grupo:"5AVL",
+aula:"Aula 4",
+taller:""
+},
 
-        console.error("Error cargando Google Sheet", error);
+"24328050730249":{
+grupo:"5AVL",
+aula:"Aula 4",
+taller:""
+},
 
-    }
+"24328050070205":{
+grupo:"5AVL",
+aula:"Aula 4",
+taller:""
+},
 
+"24328050730337":{
+grupo:"5BVL",
+aula:"Aula 3",
+taller:""
+},
+
+"24328050730348":{
+grupo:"5BVL",
+aula:"Aula 3",
+taller:""
+},
+
+"24328050730361":{
+grupo:"5BVL",
+aula:"Aula 3",
+taller:""
+},
+
+"25328050730486":{
+grupo:"3AVM",
+aula:"Aula 20",
+taller:"Taller de Mantenimiento Automotriz"
+},
+
+"25328050730477":{
+grupo:"3AVM",
+aula:"Aula 20",
+taller:"Taller de Mantenimiento Automotriz"
+},
+
+"25328050730476":{
+grupo:"3AVM",
+aula:"Aula 20",
+taller:"Taller de Mantenimiento Automotriz"
+},
+
+"25328050730175":{
+grupo:"3AVC",
+aula:"Aula 19",
+taller:""
+},
+
+"25328050730176":{
+grupo:"3AVC",
+aula:"Aula 19",
+taller:""
+},
+
+"25328050730190":{
+grupo:"3AVC",
+aula:"Aula 19",
+taller:""
+},
+
+"25328050730290":{
+grupo:"3AVL",
+aula:"Aula 25",
+taller:""
+},
+
+"25328050730264":{
+grupo:"3AVL",
+aula:"Aula 25",
+taller:""
+},
+
+"25328050730855":{
+grupo:"3AVL",
+aula:"Aula 25",
+taller:""
+},
+
+"25328050730364":{
+grupo:"3BVL",
+aula:"Aula 26",
+taller:""
+},
+
+"25328050730365":{
+grupo:"3BVL",
+aula:"Aula 26",
+taller:""
+},
+
+"25328050730399":{
+grupo:"3BVL",
+aula:"Aula 26",
+taller:""
+},
+
+"25328050730056":{
+grupo:"3AVA",
+aula:"Aula 24",
+taller:""
+},
+
+"25328050730073":{
+grupo:"3AVA",
+aula:"Aula 24",
+taller:""
+},
+
+"25328050730077":{
+grupo:"3AVA",
+aula:"Aula 24",
+taller:""
+},
+
+"24328050730310":{
+grupo:"1AVS",
+aula:"Aula 14",
+taller:""
+},
+
+"24328050730321":{
+grupo:"1AVS",
+aula:"Aula 14",
+taller:""
+},
+
+"24328050730332":{
+grupo:"1AVS",
+aula:"Aula 14",
+taller:""
+},
+
+"24328050730621":{
+grupo:"1AVM",
+aula:"Aula 13",
+taller:""
+},
+
+"24328050730606":{
+grupo:"1AVM",
+aula:"Aula 13",
+taller:""
+},
+
+"24328050730642":{
+grupo:"1AVM",
+aula:"Aula 13",
+taller:""
+},
+
+"24328050730695":{
+grupo:"5BVP",
+aula:"Aula 8",
+taller:"Taller de Computo 3"
 }
+
+};
 
 function onScanSuccess(decodedText){
 
     alert("QR: " + decodedText);
 
-    const alumno = alumnos.find(
-        a => String(a.control).trim() === String(decodedText).trim()
-    );
+    const alumno = alumnos[decodedText];
 
     if(alumno){
 
@@ -458,10 +655,6 @@ function onScanSuccess(decodedText){
     }
 }
 
-async function iniciarSistema(){
-
-    await cargarAlumnos();
-
     const scanner = new Html5QrcodeScanner(
         "reader",
         {
@@ -473,8 +666,6 @@ async function iniciarSistema(){
     scanner.render(onScanSuccess);
 
 }
-
-iniciarSistema();
 
 </script>
 </body>
